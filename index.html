@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alkhulafau Roshidun (AKRUJ) — Travel, Visa & Study</title>
+  <meta name="description" content="Discover Hajj, Umrah, study abroad, visa and relocation support with AKRUJ. Flexible PSS plans and trusted, licensed services. RC 4499719.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    :root{
+      --primary-green:#28a745;
+      --gold-accent:#ffd700;
+      --orange-accent:#ff8c00;
+      --bg-soft:#f7faf8;
+      --glass-bg: rgba(255,255,255,0.12);
+      --text:#1a1a1a;
+      --card-shadow: 0 10px 30px rgba(10,10,10,0.06);
+      --radius-lg: 14px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:'Roboto', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:var(--text);
+      background: linear-gradient(180deg,#fbfdfb, #f2f6f3);
+      -webkit-font-smoothing:antialiased;
+      scroll-behavior:smooth;
+    }
+    /* NAV */
+    .navbar {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(6px);
+      padding: .85rem 0;
+      transition: background .25s ease, box-shadow .25s ease, transform .25s ease;
+      z-index:1200;
+    }
+    .navbar.scrolled {
+      background: linear-gradient(90deg, rgba(40,167,69,0.97), rgba(40,167,69,0.97));
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+    .navbar-brand { color: var(--primary-green) !important; font-weight:700; }
+    .nav-link { color: #0b2b1a !important; }
+    .nav-link.active { color: var(--gold-accent) !important; font-weight:600; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-green), var(--orange-accent));
+      color: #fff;
+      padding: 6.5rem 1.25rem;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.06));
+      pointer-events:none;
+    }
+    .hero .display-4 { font-weight:700; letter-spacing:.2px; text-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+
+    /* SECTIONS */
+    .section { padding:5rem 0; }
+    .pss-section, .service-section { background: linear-gradient(180deg, #ffffff, #f4f7f5); }
+
+    /* CARDS & GLASS */
+    .glass {
+      background: var(--glass-bg);
+      border-radius: var(--radius-lg);
+      padding:1.6rem;
+      box-shadow: var(--card-shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .why-choose, .service-card { border-radius: 12px; padding:1.6rem; transition: transform .25s ease, box-shadow .25s ease; }
+    .why-choose:hover, .service-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0,0,0,0.08); }
+
+    /* package grid */
+    .package-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1.25rem; }
+
+    /* CTA and sticky */
+    .cta-section { background: linear-gradient(90deg, rgba(40,167,69,0.95), rgba(255,140,0,0.95)); color:#fff; padding:3.25rem 0; }
+    .sticky-cta {
+      position: fixed; right: 20px; bottom:20px;
+      border-radius: 999px; padding: .8rem 1.25rem;
+      background: linear-gradient(90deg,var(--gold-accent), #f4d03f);
+      color:var(--primary-green); font-weight:700; box-shadow:0 10px 30px rgba(0,0,0,0.12); z-index:1300;
+    }
+
+    /* ABOUT - modern, image-free */
+    .about-modern {
+      background: linear-gradient(180deg, #fff, #f8fff9);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-modern::before {
+      content:"";
+      position:absolute;
+      top:-15%;
+      left:-10%;
+      width: 60%;
+      height: 60%;
+      background: radial-gradient(circle at center, rgba(40,167,69,0.06) 0%, transparent 60%);
+      transform: rotate(14deg);
+      transition: transform 0.8s ease;
+    }
+    .about-content {
+      max-width:900px;
+      margin:0 auto;
+      text-align:left;
+      position:relative;
+      z-index:1;
+      padding: 1rem;
+    }
+    .about-title {
+      font-weight:700;
+      font-size:2rem;
+      color:var(--primary-green);
+      margin-bottom:.75rem;
+    }
+    .about-text {
+      font-size:1.04rem;
+      color:#333;
+      line-height:1.75;
+      margin-bottom:1rem;
+      opacity:0;
+      transform: translateY(18px);
+      transition: all .6s cubic-bezier(.2,.9,.2,1);
+    }
+    .about-text.visible { opacity:1; transform: translateY(0); }
+    .about-features { display:grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-top:1.25rem; }
+    .feature {
+      background:#fff;
+      border-radius:10px;
+      padding:12px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.04);
+      display:flex;
+      gap:.75rem;
+      align-items:flex-start;
+    }
+    .feature i { color:var(--primary-green); font-size:1.35rem; margin-top:4px; }
+    .feature p { margin:0; font-size:0.98rem; color:#444; }
+    .about-actions { margin-top:1.5rem; display:flex; gap:12px; flex-wrap:wrap; }
+    .btn-modern {
+      padding:.7rem 1.6rem; border-radius:50px; font-weight:600; cursor:pointer; transition:all .25s;
+    }
+    .btn-modern.primary { background:var(--primary-green); color:#fff; border:none; }
+    .btn-modern.primary:hover { transform:translateY(-3px); background:#1f7f36; }
+    .btn-modern.outline { background:transparent; border:2px solid var(--primary-green); color:var(--primary-green); }
+    .btn-modern.outline:hover { background:var(--primary-green); color:#fff; transform:translateY(-3px); }
+
+    /* TESTIMONIALS */
+    #testimonials { background: linear-gradient(to bottom right, #f8f9fa, #ffffff); }
+    .testimonial-slider { position:relative; display:flex; justify-content:center; align-items:center; overflow:hidden; padding: 2rem 0; }
+    .testimonial-card { display:none; text-align:center; background:#fff; border-radius:20px; padding: 32px 24px; max-width:780px; margin:0 auto; box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08); transition: transform .45s ease, opacity .45s ease; }
+    .testimonial-card.active { display:block; animation: fadeIn .5s ease-in-out; }
+    @keyframes fadeIn { from { opacity:0; transform: translateY(18px) } to { opacity:1; transform: translateY(0) } }
+
+    /* responsive */
+    @media (max-width: 991px) {
+      .about-content { text-align:center; }
+      .about-modern::before { display:none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home"><i class="fas fa-mosque me-2"></i>AKRUJ</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav"
+        aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#services" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#services">Hajj & Umrah</a></li>
+              <li><a class="dropdown-item" href="#services">Study Abroad</a></li>
+              <li><a class="dropdown-item" href="#services">Work Visa</a></li>
+              <li><a class="dropdown-item" href="#services">Flight Bookings</a></li>
+              <li><a class="dropdown-item" href="#services">Tailored Packages</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO (Home) -->
+  <section id="home" class="hero" data-aos="fade-up">
+    <div class="container">
+      <h1 class="display-4 fw-bold mb-3">Your Trusted Partner for Global Travel & Visa Solutions</h1>
+      <p class="lead mb-4">From Hajj & Umrah to study abroad, work visas and travel logistics — AKRUJ helps you travel with confidence and purpose.</p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a class="btn btn-light btn-lg shadow-sm" href="#packages"><i class="fas fa-book me-2"></i>View Packages</a>
+        <a class="btn btn-outline-light btn-lg shadow-sm" href="#contact"><i class="fas fa-phone me-2"></i>Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services (unchanged) -->
+  <section id="services" class="section bg-light" data-aos="fade-up">
+    <div class="container">
+      <h2 class="text-center mb-4 fw-bold text-primary">Our Services</h2>
+      <p class="text-center mb-5 text-muted">At <strong>Alkhulafau Roshidun (AKRUJ)</strong>, we provide a wide range of travel and visa solutions designed to make your journey smoother, more convenient, and spiritually fulfilling.</p>
+
+      <div class="row g-4">
+        <!-- Study Abroad -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="card h-100 border-0">
+            <div class="card-body text-center p-4">
+              <div><i class="fas fa-graduation-cap fa-2x"></i></div>
+              <h5 class="fw-bold mt-3">Study Abroad Programmes</h5>
+              <p class="text-muted">Admission guidance, scholarship support, document prep and visa assistance for top universities worldwide.</p>
+              <a href="#contact" class="btn btn-outline-success btn-sm rounded-pill mt-2">Get Consultation</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Work Visa -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="card h-100 border-0">
+            <div class="card-body text-center p-4">
+              <div><i class="fas fa-briefcase fa-2x"></i></div>
+              <h5 class="fw-bold mt-3">Work Visa & Relocation</h5>
+              <p class="text-muted">Job placement support, sponsor liaison and relocation logistics for professionals seeking work abroad.</p>
+              <a href="#contact" class="btn btn-outline-success btn-sm rounded-pill mt-2">Apply Now</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flight Bookings -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="card h-100 border-0">
+            <div class="card-body text-center p-4">
+              <div><i class="fas fa-plane fa-2x"></i></div>
+              <h5 class="fw-bold mt-3">Flight Bookings & Logistics</h5>
+              <p class="text-muted">Group fares, transfers, hotel coordination and all travel logistics for pilgrims and travellers.</p>
+              <a href="#contact" class="btn btn-outline-success btn-sm rounded-pill mt-2">Book Now</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tailored Packages -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+          <div class="card h-100 border-0">
+            <div class="card-body text-center p-4">
+              <div><i class="fas fa-globe-africa fa-2x"></i></div>
+              <h5 class="fw-bold mt-3">Tailored Travel Packages</h5>
+              <p class="text-muted">Custom itineraries for families, groups, and individuals — halal-friendly, comfortable and budget-aware.</p>
+              <a href="#contact" class="btn btn-outline-success btn-sm rounded-pill mt-2">Explore Options</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visa Processing -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
+          <div class="card h-100 border-0">
+            <div class="card-body text-center p-4">
+              <div><i class="fas fa-passport fa-2x"></i></div>
+              <h5 class="fw-bold mt-3">Visa Processing</h5>
+              <p class="text-muted">Complete visa application handling for Umrah, Hajj, study, work and family travel.</p>
+              <a href="#contact" class="btn btn-outline-success btn-sm rounded-pill mt-2">Start Processing</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- About (image removed, modern JS/CSS) -->
+  <section id="about" class="section about-modern" data-aos="fade-up">
+    <div class="container">
+      <div class="about-content">
+        <h2 class="about-title">About <span>Alkhulafau Roshidun (AKRUJ)</span></h2>
+
+        <p class="about-text" id="about-p1">
+          Founded in <strong>2022</strong>, <strong>Alkhulafau Roshidun (AKRUJ)</strong> is a licensed travel and tour company (RC 4499719). We combine professional service with faith-based values to support pilgrims, students, and professionals on their journeys.
+        </p>
+
+        <p class="about-text" id="about-p2">
+          Our core services include Hajj & Umrah packages, study abroad facilitation, visa processing, work/relocation assistance, and bespoke travel packages — all delivered with transparency and care.
+        </p>
+
+        <p class="about-text" id="about-p3">
+          We introduced the <strong>Pay Small Small (PSS)</strong> scheme to make spiritual travel affordable. Our team offers 24/7 support, clear guidance, and partnerships with trusted vendors to ensure smooth travel experiences.
+        </p>
+
+        <div class="about-features" id="about-features">
+          <div class="feature" data-delay="100">
+            <i class="fas fa-check-circle"></i>
+            <p><strong>Licensed & Trusted</strong><br>RC 4499719 — compliance & accountability.</p>
+          </div>
+          <div class="feature" data-delay="200">
+            <i class="fas fa-wallet"></i>
+            <p><strong>Flexible Payments</strong><br>PSS plans to suit many budgets.</p>
+          </div>
+          <div class="feature" data-delay="300">
+            <i class="fas fa-headset"></i>
+            <p><strong>24/7 Support</strong><br>Multilingual help and emergency lines.</p>
+          </div>
+        </div>
+
+        <div class="about-actions">
+          <button class="btn-modern primary" id="learnMoreBtn">Learn More</button>
+          <a class="btn-modern outline" href="#contact">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="py-5 bg-white position-relative overflow-hidden">
+    <div class="container">
+      <h2 class="text-center fw-bold mb-3 text-primary" data-aos="fade-up">What Our Clients Say</h2>
+      <p class="text-center text-muted mb-5" data-aos="fade-up" data-aos-delay="50">Real stories from satisfied travelers and students who trusted <strong>AKRUJ</strong> with their dreams.</p>
+
+      <div class="testimonial-slider" data-aos="fade-up" data-aos-delay="100">
+        <div class="testimonial-card active" data-index="0">
+          <p>"Alkhulafau Roshidun made my dream of studying abroad a reality. From admission to visa, everything was seamless. Highly recommended!"</p>
+          <h5 class="fw-bold mt-3">– Maryam Yusuf</h5>
+          <small class="text-success">Student, UK</small>
+        </div>
+
+        <div class="testimonial-card" data-index="1">
+          <p>"Their team handled my work visa and relocation process professionally. I felt guided and supported every step of the way."</p>
+          <h5 class="fw-bold mt-3">– Ibrahim Ahmed</h5>
+          <small class="text-success">Engineer, Canada</small>
+        </div>
+
+        <div class="testimonial-card" data-index="2">
+          <p>"Excellent service! My flight and accommodation were arranged perfectly. Traveling has never been this smooth."</p>
+          <h5 class="fw-bold mt-3">– Fatimah Bello</h5>
+          <small class="text-success">Traveler, Saudi Arabia</small>
+        </div>
+
+        <div class="testimonial-card" data-index="3">
+          <p>"Their visa processing service is fast, clear, and reliable. I got my visa without stress. Thank you AKRUJ!"</p>
+          <h5 class="fw-bold mt-3">– Ahmed Musa</h5>
+          <small class="text-success">Client, UAE</small>
+        </div>
+      </div>
+
+      <div class="text-center mt-4">
+        <button class="btn btn-outline-success me-2" id="prevTestimonial"><i class="fas fa-chevron-left"></i></button>
+        <button class="btn btn-outline-success" id="nextTestimonial"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- UMRAH FLYER -->
+  <section id="umrah-flyer" class="py-5 bg-light" data-aos="fade-up">
+    <div class="container">
+      <h2 class="text-center mb-5">December 2025 Umrah Package - Limited Seats Available!</h2>
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="text-center p-4 glass">
+            <p class="lead">Experience the serenity of Makkah and Madinah with our exclusive December Umrah getaway. Includes Umrah Visa, Round-Trip Flight Ticket, Comfortable Accommodation, and Guided Ziyarah in Madinah.</p>
+            <a href="https://wa.me/966568373032?text=I%20want%20to%20book%20December%202025%20Umrah" class="btn btn-warning btn-lg" style="background-color:var(--orange-accent); border-color:var(--orange-accent)"><i class="fas fa-calendar-check me-2"></i>Book Now - Limited Seats!</a>
+            <div class="mt-3"><small>For enquiries: +966 56 837 3032</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section id="packages" class="py-5" data-aos="fade-up">
+    <div class="container">
+      <h2 class="text-center mb-5">Explore Our Packages</h2>
+      <div class="filter-buttons mb-4 d-flex justify-content-center gap-2">
+        <button class="filter-btn btn btn-sm active" data-filter="all">All</button>
+        <button class="filter-btn btn btn-sm" data-filter="hajj">Hajj</button>
+        <button class="filter-btn btn btn-sm" data-filter="umrah">Umrah</button>
+        <button class="filter-btn btn btn-sm" data-filter="family">Family</button>
+      </div>
+      <div class="package-grid">
+        <div class="card package-item" data-type="hajj" data-aos="zoom-in">
+          <div class="card-body">
+            <h5>Hajj 2026 - Premium</h5>
+            <p>Full Hajj rituals with AC tents, VIP transport.</p>
+            <a href="https://wa.me/966568373032?text=I%20want%20details%20on%20Hajj%202026%20Premium" class="btn btn-primary">Details</a>
+          </div>
+        </div>
+        <div class="card package-item" data-type="umrah" data-aos="zoom-in">
+          <div class="card-body">
+            <h5>Economy Umrah - Any Time</h5>
+            <p>Budget-friendly 7-day trip with essential inclusions.</p>
+            <a href="https://wa.me/966568373032?text=I%20want%20details%20on%20Economy%20Umrah" class="btn btn-primary">Details</a>
+          </div>
+        </div>
+        <div class="card package-item" data-type="family" data-aos="zoom-in">
+          <div class="card-body">
+            <h5>Family Umrah Special</h5>
+            <p>Tailored for groups: Discounts for 4+ members, kids' activities.</p>
+            <a href="https://wa.me/966568373032?text=I%20want%20details%20on%20Family%20Umrah%20Special" class="btn btn-primary">Details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISA PROCESSING SECTION (detailed) -->
+  <section id="visa-processing" class="service-section" data-aos="fade-up">
+    <div class="container">
+      <div class="accordion accordion-flush" id="visaAccordion">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#visaCollapse">Visa Processing</button>
+          </h2>
+          <div id="visaCollapse" class="accordion-collapse collapse" data-bs-parent="#visaAccordion">
+            <div class="accordion-body">
+              <div class="service-card text-center">
+                <i class="fas fa-passport fa-2x mb-3"></i>
+                <h3>Seamless Visa Processing</h3>
+                <p>Navigating visa requirements can be daunting, but at AKRUJ we make it effortless: document checks, embassy liaison, Mahram guidance and fast-tracked processing where possible.</p>
+                <a href="https://wa.me/966568373032?text=I%20need%20visa%20processing%20help" class="btn btn-success btn-lg"><i class="fas fa-check-circle me-2"></i>Start Visa Application</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT (Web3Forms integration with modal popups) -->
+  <section id="contact" class="section bg-light" data-aos="fade-up">
+    <div class="container">
+      <h2 class="text-center mb-4 fw-bold text-primary">Contact Us</h2>
+      <p class="text-center mb-5 text-muted">Have questions or need travel guidance? Send us a message and our team will get back to you shortly.</p>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-6">
+          <!-- Web3Forms form -->
+          <form action="https://api.web3forms.com/submit" method="POST" id="web3form" class="p-4 bg-white rounded-4 shadow-sm web3form">
+            <!-- Web3Forms Access Key -->
+            <input type="hidden" name="access_key" value="054563c3-b6d0-458d-8837-adfe332a6001">
+            <!-- Optional fields -->
+            <input type="hidden" name="subject" value="New Contact Message from AKRUJ Website">
+            <input type="hidden" name="from_name" value="Alkhulafau Roshidun (AKRUJ)">
+            <!-- botcheck -->
+            <input type="checkbox" name="botcheck" id="botcheck" style="display:none">
+
+            <div class="mb-3">
+              <label for="w_name" class="form-label fw-bold">Full Name</label>
+              <input id="w_name" name="name" type="text" class="form-control form-control-lg" placeholder="Your Name" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="w_email" class="form-label fw-bold">Email Address</label>
+              <input id="w_email" name="email" type="email" class="form-control form-control-lg" placeholder="you@example.com" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="w_message" class="form-label fw-bold">Message</label>
+              <textarea id="w_message" name="message" class="form-control form-control-lg" rows="5" placeholder="Write your message here..." required></textarea>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button id="web3Send" type="submit" class="btn btn-success btn-lg rounded-pill"><i class="fas fa-paper-plane me-2"></i>Send Message</button>
+              <button id="web3Wa" type="button" class="btn btn-outline-dark btn-lg rounded-pill"><i class="fab fa-whatsapp me-2" style="color:#25D366"></i>Quick WhatsApp Message</button>
+            </div>
+
+            <div id="web3Feedback" class="mt-3 text-center small" style="display:none;"></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="text-center mt-5">
+        <p class="mb-1"><strong>Phone:</strong> <a href="tel:+2348065512834" class="text-dark text-decoration-none">+234 806 551 2834</a></p>
+        <p class="mb-1"><strong>Phone:</strong> <a href="tel:+2348163548947" class="text-dark text-decoration-none">+234 816 354 8947</a></p>
+        <p class="mb-1"><strong>WhatsApp:</strong> <a href="https://wa.me/966568373032" class="text-success text-decoration-none">+966 56 837 3032</a></p>
+        <p class="mb-1"><strong>Email:</strong> <a href="mailto:info@akruj.com" class="text-dark text-decoration-none">info@akruj.com</a></p>
+        <p class="text-muted">Kuje, Abuja, Nigeria</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal: Success / Error -->
+  <div class="modal fade" id="feedbackModal" tabindex="-1" aria-labelledby="feedbackModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content modal-success text-center p-3">
+        <div class="modal-body">
+          <div id="modalIcon" style="font-size:36px; margin-bottom:10px;"></div>
+          <h5 id="feedbackModalLabel" class="mb-2"></h5>
+          <p id="feedbackModalText" class="small mb-0"></p>
+        </div>
+        <div class="modal-footer border-0 justify-content-center">
+          <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky CTA -->
+  <button class="sticky-cta" onclick="window.open('https://wa.me/966568373032?text=I%20want%20to%20enroll%20in%20PSS%20plan','_blank')">Enroll in PSS Now!</button>
+
+  <!-- FOOTER -->
+  <footer class="text-white py-4" style="background:var(--primary-green);">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <h5>Alkhulafau Roshidun (AKRUJ)</h5>
+          <p>RC 4499719 | Licensed Hajj Operator & Recruitment Agency<br>Lagos, Nigeria | +966 56 837 3032 | info@akruj.com</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <a href="https://wa.me/966568373032?text=I%20have%20a%20general%20enquiry%20for%20AKRUJ" class="text-white me-3"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="text-white"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+      <hr class="my-3" style="border-color: rgba(255,255,255,0.12)">
+      <p class="text-center mb-0">&copy; 2025 Alkhulafau Roshidun (AKRUJ). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    // Initialize AOS
+    if (window.AOS) AOS.init({ duration: 700, once: true });
+
+    // debounce helper
+    const debounce = (fn, wait=50) => { let t; return (...a)=>{ clearTimeout(t); t=setTimeout(()=>fn(...a), wait); } };
+
+    // NAVBAR scroll effect + collapse on click
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', debounce(() => {
+      if (!navbar) return;
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    }, 20));
+
+    // Close mobile menu on click
+    document.querySelectorAll('.navbar .nav-link, .navbar .dropdown-item').forEach(link => {
+      link.addEventListener('click', () => {
+        const nav = document.querySelector('#navbarNav');
+        if (!nav) return;
+        const bs = bootstrap.Collapse.getInstance(nav) || new bootstrap.Collapse(nav, {toggle: false});
+        bs.hide();
+      });
+    });
+
+    // FILTER buttons (packages)
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.getAttribute('data-filter');
+      document.querySelectorAll('.package-item').forEach(item => {
+        const type = item.dataset.type;
+        item.style.display = (filter === 'all' || type === filter) ? '' : 'none';
+      });
+    }));
+
+    // Sticky CTA visibility - hides when contact section in view
+    (function stickyCtaObserver(){
+      const cta = document.querySelector('.sticky-cta');
+      const contact = document.querySelector('#contact');
+      if (!cta || !contact) return;
+      const obs = new IntersectionObserver(entries => {
+        cta.style.display = entries[0].isIntersecting ? 'none' : 'inline-block';
+      }, {threshold: 0.15});
+      obs.observe(contact);
+    })();
+
+    // Smooth scroll for internal anchors (fallback)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e){
+        const href = this.getAttribute('href');
+        if (!href || href === '#') return;
+        const el = document.querySelector(href);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+    // Active nav highlighting by scroll
+    (function highlightNavOnScroll(){
+      const links = Array.from(document.querySelectorAll('.nav-link'));
+      const sections = links.map(l => {
+        const href = l.getAttribute('href')||'';
+        if (!href.startsWith('#')) return null;
+        const el = document.querySelector(href);
+        return el ? {link: l, section: el} : null;
+      }).filter(Boolean);
+
+      function onScroll(){
+        const pos = window.scrollY + 90;
+        sections.forEach(({link, section})=>{
+          if (section.offsetTop <= pos && section.offsetTop + section.offsetHeight > pos) {
+            links.forEach(a=>a.classList.remove('active'));
+            link.classList.add('active');
+          }
+        });
+      }
+      window.addEventListener('scroll', debounce(onScroll, 50));
+      onScroll();
+    })();
+
+    // TESTIMONIAL slider
+    (function testimonials(){
+      const slides = Array.from(document.querySelectorAll('.testimonial-card'));
+      if (!slides.length) return;
+      let idx = 0;
+      const show = (i) => {
+        slides.forEach((s, n) => s.classList.toggle('active', n===i));
+      };
+      document.getElementById('nextTestimonial').addEventListener('click', ()=> { idx = (idx+1)%slides.length; show(idx); });
+      document.getElementById('prevTestimonial').addEventListener('click', ()=> { idx = (idx-1+slides.length)%slides.length; show(idx); });
+      // auto
+      let auto = setInterval(()=>{ idx=(idx+1)%slides.length; show(idx); }, 6000);
+      // pause on hover (desktop)
+      slides.forEach(s => {
+        s.addEventListener('mouseenter', ()=> clearInterval(auto));
+        s.addEventListener('mouseleave', ()=> auto = setInterval(()=>{ idx=(idx+1)%slides.length; show(idx); }, 6000));
+      });
+      show(0);
+    })();
+
+    // Web3Forms AJAX submission + modal feedback
+    (function web3formsIntegration(){
+      const form = document.getElementById('web3form');
+      const sendBtn = document.getElementById('web3Send');
+      const feedbackEl = document.getElementById('web3Feedback');
+      const modal = new bootstrap.Modal(document.getElementById('feedbackModal'));
+      const modalTitle = document.getElementById('feedbackModalLabel');
+      const modalText = document.getElementById('feedbackModalText');
+      const modalIcon = document.getElementById('modalIcon');
+
+      if (!form) return;
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        feedbackEl.style.display = 'none';
+
+        // basic client-side validation
+        const name = form.querySelector('[name="name"]').value.trim();
+        const email = form.querySelector('[name="email"]').value.trim();
+        const message = form.querySelector('[name="message"]').value.trim();
+        if (!name || !email || !message) {
+          feedbackEl.style.display = 'block';
+          feedbackEl.style.color = 'crimson';
+          feedbackEl.textContent = 'Please fill all required fields.';
+          return;
+        }
+
+        // prepare
+        sendBtn.disabled = true;
+        const original = sendBtn.innerHTML;
+        sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Sending...';
+
+        // gather form data
+        const formData = new FormData(form);
+
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+          });
+
+          const json = await res.json();
+
+          if (res.ok && json.success) {
+            // success - show modal and clear form
+            modalTitle.textContent = 'Message Sent';
+            modalText.textContent = 'Thank you — we received your message and will respond shortly.';
+            modalIcon.innerHTML = '<i class="fas fa-check-circle text-success"></i>';
+            modal.show();
+            form.reset();
+          } else {
+            // failure
+            const errMsg = (json && json.message) ? json.message : 'Unable to send message. Please try again later.';
+            modalTitle.textContent = 'Submission Failed';
+            modalText.textContent = errMsg;
+            modalIcon.innerHTML = '<i class="fas fa-times-circle text-danger"></i>';
+            modal.show();
+          }
+        } catch (err) {
+          modalTitle.textContent = 'Submission Error';
+          modalText.textContent = 'Network error. Please check your connection and try again.';
+          modalIcon.innerHTML = '<i class="fas fa-exclamation-circle text-warning"></i>';
+          modal.show();
+        } finally {
+          sendBtn.disabled = false;
+          sendBtn.innerHTML = original;
+        }
+      });
+
+      // WhatsApp quick-send uses form values to prefill message
+      document.getElementById('web3Wa').addEventListener('click', () => {
+        const name = encodeURIComponent(document.getElementById('w_name').value || 'No name');
+        const email = encodeURIComponent(document.getElementById('w_email').value || '');
+        const msg = encodeURIComponent(document.getElementById('w_message').value || 'I want more info');
+        const text = `Hello AKRUJ, I have a message:\nName: ${name}\nEmail: ${email}\nMessage: ${msg}`;
+        const url = `https://wa.me/966568373032?text=${text}`;
+        window.open(url, '_blank', 'noopener');
+      });
+
+    })();
+
+    // About text reveal on scroll + "Learn More" interaction
+    (function aboutReveal(){
+      const aboutTexts = document.querySelectorAll('.about-text');
+      const reveal = () => {
+        aboutTexts.forEach((el, idx) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight - 80) {
+            setTimeout(()=> el.classList.add('visible'), idx * 120);
+          }
+        });
+      };
+      window.addEventListener('scroll', debounce(reveal, 60));
+      window.addEventListener('load', reveal);
+
+      document.getElementById('learnMoreBtn')?.addEventListener('click', () => {
+        // Smooth scroll to services
+        const s = document.querySelector('#services');
+        if (s) s.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    })();
+
+  </script>
+</body>
+</html>
